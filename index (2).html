@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math World | Математик</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:white;
+}
+header{
+ padding:25px;
+ text-align:center;
+ background:linear-gradient(120deg,#6548e8,#13b9bd);
+}
+header h1{font-size:36px;margin:5px}
+nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:20px;
+ padding:18px;
+ background:#151c32;
+}
+nav a{color:white;text-decoration:none}
+.hero{
+ text-align:center;
+ padding:65px 20px;
+ background:linear-gradient(135deg,#171c39,#273b69);
+}
+.hero h2{font-size:35px}
+button{
+ border:0;
+ padding:12px 20px;
+ border-radius:10px;
+ background:#7b61ff;
+ color:white;
+ cursor:pointer;
+ font-weight:bold;
+}
+button:hover{background:#5940db}
+.container{
+ max-width:1000px;
+ margin:auto;
+ padding:25px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.card{
+ background:#19223d;
+ padding:22px;
+ border-radius:16px;
+ border:1px solid #303c60;
+}
+.card h3{color:#9c8aff}
+input{
+ padding:12px;
+ border-radius:8px;
+ border:0;
+ width:100%;
+ margin:8px 0;
+}
+.result{color:#49e6c5;font-weight:bold}
+footer{
+ text-align:center;
+ padding:25px;
+ background:#151c32;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📘 MATH WORLD</h1>
+<p>Математикийн ертөнцөд тавтай морил!</p>
+</header>
+
+<nav>
+<a href="#home">Нүүр</a>
+<a href="#topics">Хичээл</a>
+<a href="#calculator">Тооцоолуур</a>
+<a href="#quiz">Тест</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>Математик бол боломж!</h2>
+<p>Сур, бод, хөгж, амжилтад хүр!</p>
+<button onclick="location.href='#topics'">
+Хичээл эхлэх →
+</button>
+</section>
+
+<section class="container" id="topics">
+<h2>📚 Математикийн хичээлүүд</h2>
+<div class="grid">
+<div class="card">
+<h3>➗ Алгебр</h3>
+<p>(a+b)² = a²+2ab+b²</p>
+<p>Тэгшитгэл, илэрхийлэл, хувьсагч.</p>
+</div>
+<div class="card">
+<h3>📐 Геометр</h3>
+<p>S = a × b</p>
+<p>Дүрс, талбай, периметр.</p>
+</div>
+<div class="card">
+<h3>📊 Магадлал</h3>
+<p>P(A) = m/n</p>
+<p>Магадлал ба статистик.</p>
+</div>
+<div class="card">
+<h3>🔢 Тоо</h3>
+<p>Бутархай, хувь, зэрэг.</p>
+<p>Тооны үндсэн үйлдлүүд.</p>
+</div>
+</div>
+</section>
+
+<section class="container" id="calculator">
+<h2>🧮 Тооны машин</h2>
+<div class="card">
+<input id="num1" type="number" placeholder="Эхний тоо">
+<input id="num2" type="number" placeholder="Хоёр дахь тоо">
+<div class="grid">
+<button onclick="calc('+')">Нэмэх +</button>
+<button onclick="calc('-')">Хасах −</button>
+<button onclick="calc('*')">Үржих ×</button>
+<button onclick="calc('/')">Хуваах ÷</button>
+</div>
+<p class="result" id="answer">Хариу энд гарна</p>
+</div>
+</section>
+
+<section class="container" id="quiz">
+<h2>📝 Өөрийгөө шалга</h2>
+<div class="card">
+<p id="question">5 × 6 = ?</p>
+<input id="userAnswer" type="number" placeholder="Хариугаа бич">
+<button onclick="checkAnswer()">Шалгах</button>
+<p id="feedback" class="result"></p>
+<p>Оноо: <span id="score">0</span></p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 MATH WORLD</p>
+<p>Математик сурцгаая! 💜</p>
+</footer>
+
+<script>
+function calc(op){
+ let a=Number(document.getElementById('num1').value);
+ let b=Number(document.getElementById('num2').value);
+ let result;
+ if(op==='+') result=a+b;
+ if(op==='-') result=a-b;
+ if(op==='*') result=a*b;
+ if(op==='/') result=b===0?'0-д хувааж болохгүй':a/b;
+ document.getElementById('answer').innerText=
+ 'Хариу: '+result;
+}
+
+let score=0;
+let questions=[
+ {q:'5 × 6 = ?',a:30},
+ {q:'100 ÷ 4 = ?',a:25},
+ {q:'15 + 27 = ?',a:42},
+ {q:'9 × 9 = ?',a:81},
+ {q:'50 - 18 = ?',a:32}
+];
+let index=0;
+
+function checkAnswer(){
+ let answer=Number(
+ document.getElementById('userAnswer').value
+ );
+ let feedback=document.getElementById('feedback');
+ if(document.getElementById('userAnswer').value===''){
+ feedback.innerText='Хариугаа бичээрэй!';
+ return;
+ }
+ if(answer===questions[index].a){
+ score+=10;
+ feedback.innerText='🎉 Зөв хариуллаа! +10 оноо';
+ }else{
+ feedback.innerText='Дахин оролдоорой!';
+ }
+ document.getElementById('score').innerText=score;
+ index++;
+ if(index>=questions.length){
+ feedback.innerText+=' Тест дууслаа!';
+ document.getElementById('question').innerText=
+ 'Тест дууссан. Нийт оноо: '+score;
+ document.getElementById('userAnswer').disabled=true;
+ return;
+ }
+ document.getElementById('question').innerText=
+ questions[index].q;
+ document.getElementById('userAnswer').value='';
+}
+</script>
+
+</body>
+</html>
